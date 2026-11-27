@@ -29,23 +29,23 @@ func run() error {
 		DetectDotGit: true,
 	})
 	if err != nil {
-		return fmt.Errorf("Failed to open git repository: %v", err)
+		return fmt.Errorf("open git repository: %w", err)
 	}
 
 	remote, err := repo.Remote(defaultRemoteName)
 	if err != nil {
-		return fmt.Errorf("Failed to get remote '%s': %v", defaultRemoteName, err)
+		return fmt.Errorf("get remote %q: %w", defaultRemoteName, err)
 	}
 
 	remoteURL := remote.Config().URLs[0]
 	githubURL, err := parseGithubURL(remoteURL)
 	if err != nil {
-		return fmt.Errorf("Failed to parse GitHub URL: %v", err)
+		return fmt.Errorf("parse GitHub URL: %w", err)
 	}
 
 	headRef, err := repo.Head()
 	if err != nil {
-		return fmt.Errorf("Failed to get HEAD reference: %v", err)
+		return fmt.Errorf("get HEAD reference: %w", err)
 	}
 	currentBranch := headRef.Name().Short()
 
@@ -54,7 +54,7 @@ func run() error {
 	fmt.Printf("Opening: %s\n", newPRURL)
 
 	if err := openBrowser(newPRURL); err != nil {
-		return fmt.Errorf("Failed to open browser: %v", err)
+		return fmt.Errorf("open browser: %w", err)
 	}
 
 	return nil

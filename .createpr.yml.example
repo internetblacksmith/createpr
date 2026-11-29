@@ -1,0 +1,19 @@
+# CreatePR Configuration File
+# Copy this file to .createpr.yml in your project or home directory
+
+# Default base branch for PRs (e.g., main, master, develop)
+# If not specified, the repository's default branch will be used
+default_base: main
+
+# Default git remote to use
+# default_remote: origin
+
+# Always open PRs with expanded diff view
+# expand_diff: true
+
+# Specify a custom browser command
+# browser: firefox
+
+# Force a specific git service (github, gitlab, bitbucket)
+# Normally auto-detected from the remote URL
+# service: github

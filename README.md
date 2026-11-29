@@ -10,11 +10,14 @@ A simple command-line utility that opens GitHub's "New Pull Request" page in you
 
 ## ✨ Features
 
-- 🔄 **One Command**: Run `createpr` and immediately open the correct GitHub PR creation page
-- 🔍 **Auto-detection**: Automatically detects GitHub repository URL from Git remotes
-- 🌿 **Branch Aware**: Uses your current branch as the source branch for the PR
+- 🔄 **One Command**: Run `createpr` and immediately open the correct PR creation page
+- 🌐 **Multi-Service Support**: Works with GitHub, GitLab, and Bitbucket
+- 🔍 **Auto-detection**: Automatically detects repository URL and service from Git remotes
+- 🌿 **Branch Management**: Specify source and base branches, or use smart defaults
+- ⚙️ **Highly Configurable**: Command-line flags and config file support
 - 🔒 **Secure**: Works with both HTTPS and SSH remote URLs
-- 🚀 **Fast**: No dependencies other than Git itself
+- 🎯 **Smart Defaults**: Detects default branches and falls back to available remotes
+- 🚀 **Fast**: Minimal dependencies, instant execution
 
 ## 📦 Installation
 
@@ -60,16 +63,63 @@ createpr
 ```
 
 This will:
-1. Detect the GitHub repository URL from your Git remote
+1. Detect the repository URL and service (GitHub/GitLab/Bitbucket) from your Git remote
 2. Identify your current branch
-3. Open your default web browser to GitHub's "New Pull Request" page with your branch pre-selected
+3. Open your default web browser to the "New Pull Request" page with your branch pre-selected
 
 ### Examples
 
 ```bash
-# Basic usage
-cd ~/projects/my-repo
+# Basic usage - open PR for current branch
 createpr
+
+# Open with expanded diff view
+createpr --expand
+
+# Specify source and base branches
+createpr --source feature/new-thing --base develop
+
+# Use a different remote
+createpr --remote upstream
+
+# Create a draft PR (GitHub/GitLab)
+createpr --draft
+
+# Use a PR template (GitHub)
+createpr --template bug_report.md
+
+# Preview URL without opening browser
+createpr --dry-run
+
+# List available remotes
+createpr --list-remotes
+
+# Force a specific service
+createpr --service gitlab
+
+# Use custom browser
+createpr --browser firefox
+```
+
+### Configuration File
+
+Create `.createpr.yml` in your project or home directory:
+
+```yaml
+# Default base branch for PRs
+default_base: develop
+
+# Default remote to use
+default_remote: upstream
+
+# Always expand diff
+expand_diff: true
+
+# Custom browser command
+browser: firefox
+
+# Force specific service (normally auto-detected)
+service: github
 ```
 
 ## 🧪 Development
@@ -159,9 +209,27 @@ Think of it as an express elevator to the PR floor, not an automated PR robot.
 <p align="center">
   Made with ❤️ by <a href="https://github.com/internetblacksmith">Internet Blacksmith</a>
 </p>
-```
 
-## Planned improvements
+## 🚀 Changelog
 
- - [ ] Add option to open the extended PR view
- - [ ] Handle other services BitBucket/Gitlab etc...
+### v2.0.0 (Upcoming)
+- ✅ Multi-service support (GitHub, GitLab, Bitbucket)
+- ✅ Command-line flags for all options
+- ✅ Configuration file support (.createpr.yml)
+- ✅ Specify source and base branches
+- ✅ Expanded diff view option (--expand)
+- ✅ Draft PR support (GitHub/GitLab)
+- ✅ PR template support (GitHub)
+- ✅ Custom browser support
+- ✅ Dry-run mode for URL preview
+- ✅ Better error handling with recovery suggestions
+- ✅ Smart remote fallback
+- ✅ List available remotes
+- ✅ Detached HEAD state handling
+
+## 📋 Planned Improvements
+
+ - [ ] Support for GitHub Enterprise and self-hosted GitLab
+ - [ ] Cross-repository PRs
+ - [ ] PR description from command line or file
+ - [ ] Integration with git hooks
